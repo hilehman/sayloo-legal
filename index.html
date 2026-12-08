@@ -614,6 +614,16 @@ footer a:hover { color: var(--ink); }
 <script>
   (function () {
     const header = document.getElementById('top');
+    // A visitor who came from an ad carries its tags on to the store, so the store's own reports
+    // can tell (Google Play: the install referrer; App Store: the campaign token, ct).
+    const query = new URLSearchParams(location.search);
+    const tags = new URLSearchParams();
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach((key) => { if (query.get(key)) tags.set(key, query.get(key)); });
+    if ([...tags].length) {
+      const ct = (tags.get('utm_campaign') || tags.get('utm_source') || '').slice(0, 40);
+      document.querySelectorAll('a.store-play').forEach((a) => { a.href += '&referrer=' + encodeURIComponent(tags.toString()); });
+      if (ct) document.querySelectorAll('a.store-apple').forEach((a) => { a.href += '?ct=' + encodeURIComponent(ct) + '&mt=8'; });
+    }
     // The header's download button goes straight to the phone's store; elsewhere it scrolls to both.
     const ua = navigator.userAgent;
     const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -637,6 +647,6 @@ footer a:hover { color: var(--ink); }
     setTimeout(() => waiting.forEach((el) => el.classList.add('in')), 4000);
   })();
 </script>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "417c3a90aef7463a815d97be73efca8c"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "417c3a90aef7463a815d97be73efca8c"}'></script><!-- End Cloudflare Web Analytics --><script defer src='assets/consent.js' data-ga='G-1J6J6TQWH5' data-clarity='zq2gm1ijud'></script>
 </body>
 </html>
