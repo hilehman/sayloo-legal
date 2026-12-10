@@ -18,7 +18,7 @@
 
   const visit = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now().toString(36));
   const start = performance.now();
-  const since = () => Math.round(performance.now() - start);
+  const since = () => Math.round(performance.now() - start); // since the page loaded, seen or not
   let queue = [];
 
   function add(event) {
@@ -41,18 +41,29 @@
   let ref = '';
   try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { /* none */ }
   if (ref === location.hostname) ref = '';
-  add({
-    k: 'view',
-    p: location.pathname,
-    us: q.get('utm_source') || '',
-    um: q.get('utm_medium') || '',
-    uc: q.get('utm_campaign') || '',
-    ux: q.get('utm_content') || '',
-    r: ref,
-    lg: navigator.language || '',
-    w: window.screen ? screen.width : 0,
-  });
-  flush();
+  // Facebook's in-app browser loads an ad's page in the background before (and without) the
+  // tap: a page nobody has seen yet is no visit. It counts once it is first on screen, marked
+  // "preloaded" when it was loaded hidden.
+  const preloaded = document.visibilityState !== 'visible';
+  let started = false;
+  function begin() {
+    if (started) return;
+    started = true;
+    add({
+      k: 'view',
+      l: preloaded ? 'preloaded' : '',
+      p: location.pathname,
+      us: q.get('utm_source') || '',
+      um: q.get('utm_medium') || '',
+      uc: q.get('utm_campaign') || '',
+      ux: q.get('utm_content') || '',
+      r: ref,
+      lg: navigator.language || '',
+      w: window.screen ? screen.width : 0,
+    });
+    flush();
+  }
+  if (!preloaded) begin();
 
   // Parts of the page seen.
   function sectionName(el, i) {
@@ -135,13 +146,14 @@
   let visibleSince = document.visibilityState === 'visible' ? performance.now() : null;
   function leave() {
     if (visibleSince != null) { visibleMs += performance.now() - visibleSince; visibleSince = null; }
+    if (!started) return;
     measure();
     add({ k: 'leave', n: deepest, t: Math.round(visibleMs) });
     flush();
   }
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') leave();
-    else visibleSince = performance.now();
+    else { visibleSince = performance.now(); begin(); }
   });
   window.addEventListener('pagehide', () => { if (visibleSince != null) leave(); });
 })();
