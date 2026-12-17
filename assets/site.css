@@ -1,6 +1,8 @@
 /* The landing pages' styles, shared by index.html (Hebrew) and en/index.html (English).
    Logical properties (inline-start, margin-inline) keep them right for both directions. */
 @font-face { font-family: "Varela Round"; src: url(fonts/VarelaRound-Regular.ttf) format("truetype"); font-display: swap; }
+/* Fredoka, only the 22 Hebrew letters (cut from the app's font), for the aleph-bet on the English page. */
+@font-face { font-family: "Fredoka Letters"; src: url(fonts/Fredoka-SemiBold-hebrew-letters.ttf) format("truetype"); font-weight: 600; font-display: swap; unicode-range: U+05D0-05EA; }
 @font-face { font-family: "Rubik"; src: url(fonts/Rubik-Variable.ttf) format("truetype"); font-weight: 300 900; font-display: swap; }
 
 :root {
@@ -298,8 +300,18 @@ footer a:hover { color: var(--ink); }
 .letters .split { grid-template-columns: 1.25fr .75fr; }
 .alephbet { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr)); gap: .55rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
 .alephbet li { background: var(--white); border: 2px solid var(--sand-line); border-radius: 16px; text-align: center; padding: .45rem .2rem .4rem; box-shadow: 0 4px 0 var(--card-shadow); }
-.alephbet .g { display: block; font-size: 2rem; line-height: 1.15; font-weight: 600; color: var(--ink); }
-.alephbet li:nth-child(3n+1) .g { color: var(--apricot-ink); }
+/* Each letter as the app draws it (LetterGlyph): Fredoka, its own color by its place in the
+   aleph-bet (the app's eight colors in turn), a dark outline under the fill. */
+.alephbet .g { display: block; font-family: "Fredoka Letters", "Varela Round", sans-serif; font-size: 2.1rem; line-height: 1.15; font-weight: 600;
+  -webkit-text-stroke: .11em #50202B; paint-order: stroke fill; }
+.alephbet li:nth-child(8n+1) .g { color: #E85D75; }
+.alephbet li:nth-child(8n+2) .g { color: #3D8BD9; }
+.alephbet li:nth-child(8n+3) .g { color: #F2A93B; }
+.alephbet li:nth-child(8n+4) .g { color: #4CAF7A; }
+.alephbet li:nth-child(8n+5) .g { color: #9B6BD3; }
+.alephbet li:nth-child(8n+6) .g { color: #F07B3F; }
+.alephbet li:nth-child(8n+7) .g { color: #2BB3B1; }
+.alephbet li:nth-child(8n+8) .g { color: #D9534F; }
 .alephbet .n { display: block; direction: ltr; font-size: .76rem; color: var(--ink-soft); }
 .letters .note { margin-top: 1.2rem; font-size: .95rem; color: var(--ink-soft); }
 .letters-art .phone { width: 14rem; margin: 0 auto; transform: rotate(3deg); }
