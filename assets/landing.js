@@ -11,7 +11,7 @@
   if ([...tags].length) {
     const ct = (tags.get('utm_campaign') || tags.get('utm_source') || '').slice(0, 40);
     document.querySelectorAll('a.store-play').forEach((a) => { a.href += '&referrer=' + encodeURIComponent(tags.toString()); });
-    if (ct) document.querySelectorAll('a.store-apple').forEach((a) => { a.href += '?ct=' + encodeURIComponent(ct) + '&mt=8'; });
+    if (ct) document.querySelectorAll('a.store-apple').forEach((a) => { a.href += (a.href.includes('?') ? '&' : '?') + 'ct=' + encodeURIComponent(ct) + '&mt=8'; });
   }
   // The header's download button goes straight to the phone's store; elsewhere it scrolls to both.
   const ua = navigator.userAgent;
