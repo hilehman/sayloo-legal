@@ -1,9 +1,8 @@
 // Google Analytics 4 and Microsoft Clarity on the website (D16, revised 2026-12-10).
 //
-// Israeli law has no cookie-consent requirement (the privacy policy discloses the tools), so
-// visitors outside Europe get both tools with no banner. Visitors whose time zone is in Europe,
-// where the GDPR and ePrivacy rules ask for consent first, see a short generic banner in English;
-// their answer is kept in localStorage and a small "Cookie settings" link lets them change it.
+// Visitors in Israel (by time zone) get both tools with no banner; the privacy policy discloses
+// them. Everyone else, and an unknown time zone, first sees a short generic banner in English;
+// the answer is kept in localStorage and a small "Cookie settings" link lets them change it.
 // A stored "no" from the earlier banner is still honoured everywhere.
 //
 // tools/make_site.py adds this script to the built site's pages, with the two IDs as data
@@ -19,7 +18,7 @@
 
   let tz = '';
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* unknown */ }
-  const europe = /^Europe\//.test(tz) || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)/.test(tz);
+  const israel = /^(Asia\/(Jerusalem|Tel_Aviv)|Israel)$/.test(tz);
 
   const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const write = (value) => { try { localStorage.setItem(KEY, value); } catch (e) { /* private mode */ } };
@@ -58,12 +57,12 @@
   }, true);
 
   const answer = read();
-  if (!europe) {
+  if (israel) {
     if (answer !== 'no') load();
     return;
   }
 
-  // Europe only: a short banner, in English for everyone.
+  // Outside Israel: a short banner, in English for everyone.
   const css = document.createElement('style');
   css.textContent =
     '.sl-consent{position:fixed;inset:auto 12px 12px 12px;z-index:2147483000;max-width:420px;margin:0 auto;' +
@@ -87,7 +86,7 @@
     const p = document.createElement('p');
     p.textContent = 'We use cookies for analytics. ';
     const link = document.createElement('a');
-    link.href = 'privacy-policy.en.html';
+    link.href = '/privacy-policy.en.html';
     link.textContent = 'Privacy';
     p.appendChild(link);
     const yes = button('OK', 'sl-yes', () => { write('yes'); box.remove(); load(); });
