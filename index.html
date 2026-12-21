@@ -9,9 +9,18 @@
 <meta property="og:title" content="אנגלית לילדים – לדבר מהרגע הראשון | Sayloo">
 <meta property="og:description" content="הילד אומר את המילה, והמשחק זז. אפליקציית אנגלית לגילאי 3 עד 10.">
 <meta property="og:image" content="https://sayloo.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sayloo – אנגלית לילדים בגילאי 3 עד 10, בדיבור ובמשחק">
 <meta property="og:url" content="https://sayloo.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="אנגלית לילדים – לדבר מהרגע הראשון | Sayloo">
+<meta name="twitter:description" content="הילד אומר את המילה, והמשחק זז. אפליקציית אנגלית לגילאי 3 עד 10.">
+<meta name="twitter:image" content="https://sayloo.app/assets/og.png">
+<meta name="twitter:image:alt" content="Sayloo – אנגלית לילדים בגילאי 3 עד 10, בדיבור ובמשחק">
 <link rel="canonical" href="https://sayloo.app/">
 <link rel="alternate" hreflang="he" href="https://sayloo.app/">
 <link rel="alternate" hreflang="en" href="https://sayloo.app/en/">
@@ -20,14 +29,120 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="assets/site.css">
+<!-- Reminder: update the 53 ILS offer (price + priceValidUntil) on 2026-12-31 when the price moves to 87 ILS (docs/MARKETING.md). -->
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "MobileApplication",
- "name": "Sayloo", "alternateName": "סיילו", "url": "https://sayloo.app/", "inLanguage": "he",
- "description": "אפליקציה ללימוד אנגלית לילדים בגילאי 3 עד 10, בדיבור ובמשחק.",
- "operatingSystem": "Android, iOS", "applicationCategory": "EducationalApplication",
- "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 10},
- "sameAs": ["https://play.google.com/store/apps/details?id=app.sayloo",
-            "https://apps.apple.com/il/app/sayloo-speak-play-english/id6835406880"]}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sayloo.app/#organization",
+      "name": "Sayloo",
+      "alternateName": "סיילו",
+      "url": "https://sayloo.app/",
+      "email": "hello@sayloo.app",
+      "logo": "https://sayloo.app/assets/icon-192.png",
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=app.sayloo",
+        "https://apps.apple.com/il/app/sayloo-speak-play-english/id6835406880"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sayloo.app/#website",
+      "name": "Sayloo",
+      "url": "https://sayloo.app/",
+      "inLanguage": "he",
+      "publisher": {"@id": "https://sayloo.app/#organization"}
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://sayloo.app/#app-he",
+      "name": "Sayloo",
+      "alternateName": "סיילו",
+      "url": "https://sayloo.app/",
+      "inLanguage": "he",
+      "description": "אפליקציה ללימוד אנגלית לילדים בגילאי 3 עד 10, בדיבור ובמשחק: 100 מילים ראשונות ואותיות ABC.",
+      "operatingSystem": "Android, iOS",
+      "applicationCategory": "EducationalApplication",
+      "image": "https://sayloo.app/assets/og.png",
+      "screenshot": [
+        "https://sayloo.app/assets/shots/02-lesson-elephant.webp",
+        "https://sayloo.app/assets/shots/03-race.webp",
+        "https://sayloo.app/assets/shots/04-meteors.webp",
+        "https://sayloo.app/assets/shots/05-hop.webp",
+        "https://sayloo.app/assets/shots/07-progress.webp"
+      ],
+      "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 10},
+      "publisher": {"@id": "https://sayloo.app/#organization"},
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "חינם להתחלה",
+          "price": "0",
+          "priceCurrency": "ILS",
+          "availability": "https://schema.org/InStock",
+          "description": "השלב הראשון בצבעים ובחיות, האותיות A ו-B, תרגול ודוח ההתקדמות להורים."
+        },
+        {
+          "@type": "Offer",
+          "name": "הגרסה המלאה (תשלום חד-פעמי)",
+          "price": "53",
+          "priceCurrency": "ILS",
+          "priceValidUntil": "2026-12-31",
+          "availability": "https://schema.org/InStock",
+          "description": "כל 100 המילים ב-10 נושאים וכל אותיות ה-ABC, ללא מנוי."
+        }
+      ],
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=app.sayloo",
+        "https://apps.apple.com/il/app/sayloo-speak-play-english/id6835406880"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sayloo.app/#faq",
+      "inLanguage": "he",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "לאיזה גיל זה מתאים?",
+          "acceptedAnswer": {"@type": "Answer", "text": "לגילאי 3 עד 10. הקטנים יותר ילמדו וישחקו יחד עם ההורים (חוויה כיפית!), והגדולים יכולים ללמוד ולשחק לגמרי לבד. יש באפליקציה גם מצב נעילה, שדואג שהילד לא יצא ממנה וימצא את עצמו ביוטיוב (או במייל של העבודה שלכם...)."}
+        },
+        {
+          "@type": "Question",
+          "name": "הילד עוד לא יודע לקרוא. זה בעיה?",
+          "acceptedAnswer": {"@type": "Answer", "text": "בכלל לא. הכול בקול ובתמונות: הארנב אומר את המילה, מראה ציור, והילד עונה בקול. אין מה לקרוא ואין מה להקליד."}
+        },
+        {
+          "@type": "Question",
+          "name": "אנחנו לא מדברים אנגלית טוב בבית. זה יעבוד?",
+          "acceptedAnswer": {"@type": "Answer", "text": "בטח. ההורים לא צריכים לדעת אנגלית. האפליקציה כולה בעברית ומשלבת את המילים באנגלית בצורה ידידותית, כך שהיא מתאימה גם למי שמגיע בלי שום ידע קודם."}
+        },
+        {
+          "@type": "Question",
+          "name": "כמה זמן ביום?",
+          "acceptedAnswer": {"@type": "Answer", "text": "תלוי בגיל של הילד, בסבלנות וביכולת הריכוז. מומלץ שיעור או שניים ביום, עם כמה משחקים לתרגול: בסך הכול בערך רבע שעה. מניסיון, ילדים גדולים יכולים לשחק גם חצי שעה ויותר."}
+        },
+        {
+          "@type": "Question",
+          "name": "מה עם הפרטיות של הילד?",
+          "acceptedAnswer": {"@type": "Answer", "text": "הזיהוי של מה שהילד אומר קורה בטלפון עצמו, ולא נשלח לשרתים שלנו. הקול שלו לא נשמר: מה שהוא אומר תוך כדי משחק נעלם מיד, בלי אפשרות שחזור."}
+        },
+        {
+          "@type": "Question",
+          "name": "כמה זה עולה?",
+          "acceptedAnswer": {"@type": "Answer", "text": "אפשר להתחיל בחינם, בלי הגבלת זמן. הגרסה המלאה עולה 53 ₪, פעם אחת: אין מנוי ואין חיובים חוזרים. קונים אותה מאזור ההורים באפליקציה, והתשלום עובר דרך Google Play או App Store, לפי הטלפון."}
+        },
+        {
+          "@type": "Question",
+          "name": "צריך אינטרנט?",
+          "acceptedAnswer": {"@type": "Answer", "text": "רק בפעם הראשונה, כשההורה מתחבר, וכשקונים את הגרסה המלאה. מעבר לזה הכול קורה בטלפון עצמו, כך שאפשר לשחק גם בדרך לאילת."}
+        }
+      ]
+    }
+  ]
+}
 </script>
 </head>
 <body>
@@ -35,7 +150,7 @@
 <a class="skip" href="#main">דלגו לתוכן</a>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#"><img src="assets/icon-192.png" alt=""><span class="en" lang="en">Sayloo</span></a>
+    <a class="logo" href="/"><img src="assets/icon-192.png" alt="" width="192" height="192"><span class="en" lang="en">Sayloo</span></a>
     <nav class="links" aria-label="ניווט">
       <a href="#play">משחקים</a>
       <a href="#speak">מדברים</a>
@@ -67,7 +182,7 @@
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <div class="phone"><img src="assets/shots/02-lesson-elephant.webp" alt=""></div>
+      <div class="phone"><img src="assets/shots/02-lesson-elephant.webp" alt="" width="720" height="1440" fetchpriority="high"></div>
     </div>
   </div>
 </section>
@@ -99,7 +214,7 @@
         <div class="play"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="todo">כאן ייכנס הסרטון</div>
       </div>
-      <img class="peek" src="assets/bunny/peek.webp" alt="" aria-hidden="true">
+      <img class="peek" src="assets/bunny/peek.webp" alt="" aria-hidden="true" width="465" height="640" loading="lazy">
     </div>
   </div>
 </section>
@@ -112,7 +227,7 @@
       <h2>לגדל ילדים שמשתמשים באנגלית בטבעיות</h2>
       <p class="sec-lead">ילדים שנחשפים לאנגלית באופן פסיבי, בסרטוני יוטיוב או במשחקים של "בחרו את המילה הנכונה", לומדים לזהות את המילה, אבל לא לומדים <b>להגיד</b> אותה.</p>
       <p class="sec-lead">שימוש במילה בקול מהרגע הראשון נותן ביטחון, עוזר למילה להיכנס לראש, ומעביר לילדים מסר חשוב: <b>אתם יודעים, ואתם יכולים לדבר באנגלית!</b></p>
-      <img class="why-bunny" src="assets/bunny/talk_open.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="why-bunny" src="assets/bunny/talk_open.webp" alt="" aria-hidden="true" width="465" height="640" loading="lazy">
     </div>
   </div>
 </section>
@@ -127,10 +242,10 @@
     </div>
 
     <div class="shots">
-      <figure class="reveal"><div class="phone"><img src="assets/shots/02-lesson-elephant.webp" alt="שיעור: הארנב מלמד את המילה elephant" loading="lazy"></div><figcaption>השיעור</figcaption></figure>
-      <figure class="reveal"><div class="phone"><img src="assets/shots/03-race.webp" alt="משחק המרוץ: נתיבים עם חתול, לימון, בננה, פיל ותות" loading="lazy"></div><figcaption>מרוץ</figcaption></figure>
-      <figure class="reveal"><div class="phone"><img src="assets/shots/04-meteors.webp" alt="משחק המטאורים בחלל" loading="lazy"></div><figcaption>מטאורים</figcaption></figure>
-      <figure class="reveal"><div class="phone"><img src="assets/shots/05-hop.webp" alt="משחק הקפיצות: לוח משבצות עם הארנב והגזר" loading="lazy"></div><figcaption>קפיצות</figcaption></figure>
+      <figure class="reveal"><div class="phone"><img src="assets/shots/02-lesson-elephant.webp" alt="שיעור: הארנב מלמד את המילה elephant" width="720" height="1440" loading="lazy"></div><figcaption>השיעור</figcaption></figure>
+      <figure class="reveal"><div class="phone"><img src="assets/shots/03-race.webp" alt="משחק המרוץ: נתיבים עם חתול, לימון, בננה, פיל ותות" width="720" height="1440" loading="lazy"></div><figcaption>מרוץ</figcaption></figure>
+      <figure class="reveal"><div class="phone"><img src="assets/shots/04-meteors.webp" alt="משחק המטאורים בחלל" width="720" height="1440" loading="lazy"></div><figcaption>מטאורים</figcaption></figure>
+      <figure class="reveal"><div class="phone"><img src="assets/shots/05-hop.webp" alt="משחק הקפיצות: לוח משבצות עם הארנב והגזר" width="720" height="1440" loading="lazy"></div><figcaption>קפיצות</figcaption></figure>
     </div>
   </div>
 </section>
@@ -154,9 +269,9 @@
       </div>
       <div class="listen-art reveal" aria-hidden="true">
         <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
-        <img src="assets/bunny/listen.webp" alt="" loading="lazy">
+        <img src="assets/bunny/listen.webp" alt="" width="465" height="640" loading="lazy">
         <div class="bubble kid">banana!</div>
-        <img class="heard" src="assets/icons/produce.banana.webp" alt="">
+        <img class="heard" src="assets/icons/produce.banana.webp" alt="" width="512" height="512" loading="lazy">
       </div>
     </div>
   </div>
@@ -167,7 +282,7 @@
   <div class="wrap">
     <div class="split">
       <div class="report-art reveal">
-        <div class="phone"><img src="assets/shots/07-progress.webp" alt="מסך ההתקדמות להורים: סיכום שבועי ורשימת מילים לפי נושא" loading="lazy"></div>
+        <div class="phone"><img src="assets/shots/07-progress.webp" alt="מסך ההתקדמות להורים: סיכום שבועי ורשימת מילים לפי נושא" width="720" height="1440" loading="lazy"></div>
         <div class="tag t1"><b>השבוע</b>אמר 8 מילים ולמד 4 חדשות. הכי קשה לו עכשיו: <span class="en" lang="en">red</span></div>
         <div class="tag t2"><b>כחול · <span class="en" lang="en">blue</span></b>ההגייה במצב מושלם</div>
         <div class="tag t3"><b>אדום · <span class="en" lang="en">red</span></b>צריך עוד קצת תרגול</div>
@@ -192,7 +307,7 @@
 <section class="age">
   <div class="wrap">
     <div class="split">
-      <div class="age-art reveal"><img src="assets/bunny/wow.webp" alt="" aria-hidden="true" loading="lazy"></div>
+      <div class="age-art reveal"><img src="assets/bunny/wow.webp" alt="" aria-hidden="true" width="465" height="640" loading="lazy"></div>
       <div class="reveal">
         <h2>למה דווקא עכשיו</h2>
         <p class="sec-lead">ילדים קטנים עוד שומעים צלילים שלנו, המבוגרים, כבר קשה לשמוע. והם לא מתביישים לנסות: ילד בן חמש יגיד <span class="word" lang="en">elephant</span> בקול רם בלי לחשוב פעמיים.</p>
@@ -212,14 +327,14 @@
     <div class="themes">
       <div class="theme reveal"><div class="pic"><div class="swatches"><i style="background:#E53935"></i><i style="background:#1E88E5"></i><i style="background:#FDD835"></i></div></div><b>צבעים</b><span class="en" lang="en">red, blue</span></div>
       <div class="theme reveal"><div class="pic"><div class="nums">1 2 3</div></div><b>מספרים</b><span class="en" lang="en">one, two</span></div>
-      <div class="theme reveal"><div class="pic"><img src="assets/icons/animal.lion.webp" alt="" loading="lazy"></div><b>חיות</b><span class="en" lang="en">lion, cat</span></div>
-      <div class="theme reveal"><div class="pic"><img src="assets/icons/vehicle.train.webp" alt="" loading="lazy"></div><b>כלי תחבורה</b><span class="en" lang="en">train, car</span></div>
-      <div class="theme reveal"><div class="pic"><img src="assets/icons/toy.teddy.webp" alt="" loading="lazy"></div><b>צעצועים</b><span class="en" lang="en">teddy, ball</span></div>
-      <div class="theme reveal"><div class="pic"><img src="assets/icons/produce.watermelon.webp" alt="" loading="lazy"></div><b>פירות וירקות</b><span class="en" lang="en">banana</span></div>
-      <div class="theme reveal"><div class="pic"><img src="assets/icons/sweet.icecream.webp" alt="" loading="lazy"></div><b>ממתקים</b><span class="en" lang="en">ice cream</span></div>
-      <div class="theme reveal"><div class="pic"><img src="assets/icons/food.pizza.webp" alt="" loading="lazy"></div><b>אוכל</b><span class="en" lang="en">pizza</span></div>
-      <div class="theme reveal"><div class="pic"><img src="assets/icons/home.bed.webp" alt="" loading="lazy"></div><b>הבית</b><span class="en" lang="en">bed</span></div>
-      <div class="theme reveal"><div class="pic"><img src="assets/icons/nature.rainbow.webp" alt="" loading="lazy"></div><b>טבע</b><span class="en" lang="en">rainbow</span></div>
+      <div class="theme reveal"><div class="pic"><img src="assets/icons/animal.lion.webp" alt="" width="512" height="512" loading="lazy"></div><b>חיות</b><span class="en" lang="en">lion, cat</span></div>
+      <div class="theme reveal"><div class="pic"><img src="assets/icons/vehicle.train.webp" alt="" width="512" height="512" loading="lazy"></div><b>כלי תחבורה</b><span class="en" lang="en">train, car</span></div>
+      <div class="theme reveal"><div class="pic"><img src="assets/icons/toy.teddy.webp" alt="" width="512" height="512" loading="lazy"></div><b>צעצועים</b><span class="en" lang="en">teddy, ball</span></div>
+      <div class="theme reveal"><div class="pic"><img src="assets/icons/produce.watermelon.webp" alt="" width="512" height="512" loading="lazy"></div><b>פירות וירקות</b><span class="en" lang="en">banana</span></div>
+      <div class="theme reveal"><div class="pic"><img src="assets/icons/sweet.icecream.webp" alt="" width="512" height="512" loading="lazy"></div><b>ממתקים</b><span class="en" lang="en">ice cream</span></div>
+      <div class="theme reveal"><div class="pic"><img src="assets/icons/food.pizza.webp" alt="" width="512" height="512" loading="lazy"></div><b>אוכל</b><span class="en" lang="en">pizza</span></div>
+      <div class="theme reveal"><div class="pic"><img src="assets/icons/home.bed.webp" alt="" width="512" height="512" loading="lazy"></div><b>הבית</b><span class="en" lang="en">bed</span></div>
+      <div class="theme reveal"><div class="pic"><img src="assets/icons/nature.rainbow.webp" alt="" width="512" height="512" loading="lazy"></div><b>טבע</b><span class="en" lang="en">rainbow</span></div>
     </div>
   </div>
 </section>
@@ -314,7 +429,7 @@
 <!-- FINAL CTA -->
 <section class="final" id="download">
   <div class="wrap reveal">
-    <img class="bunny" src="assets/bunny/celebrate.webp" alt="" aria-hidden="true" loading="lazy">
+    <img class="bunny" src="assets/bunny/celebrate.webp" alt="" aria-hidden="true" width="465" height="640" loading="lazy">
     <h2>תנו לו ללמוד את המילה הראשונה כבר הערב!</h2>
     <div class="stores">
       <a href="https://play.google.com/store/apps/details?id=app.sayloo" class="store-play"><img src="assets/badges/google-play-he.png" alt="להורדה ב-Google Play" width="564" height="168"></a>

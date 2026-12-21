@@ -22,7 +22,7 @@
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Rubik", "Segoe UI", Arial, sans-serif; font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 h1, h2, h3, .display { font-family: "Varela Round", "Rubik", sans-serif; font-weight: 400; line-height: 1.15; margin: 0; }
 p { margin: 0 0 1rem; }
