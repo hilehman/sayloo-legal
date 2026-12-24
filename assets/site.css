@@ -323,3 +323,21 @@ footer a:hover { color: var(--ink); }
   .learn-play { grid-template-columns: 1fr; gap: 3rem; }
   .shots.two { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Guide pages (en/teach-your-child-hebrew.html): one readable column. */
+.guide { max-width: 46rem; margin: 0 auto; padding: 2.5rem 16px 0; }
+.guide section { padding: 0 0 2.4rem; }
+.guide h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.1rem; }
+.guide h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin-bottom: .8rem; }
+.guide .lead { font-size: 1.2rem; color: var(--ink-soft); }
+.guide li { margin-bottom: .6rem; }
+.guide .note { font-size: .95rem; color: var(--ink-soft); margin-top: 1.2rem; }
+.guide i { white-space: nowrap; }
+.word-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.4rem; }
+.words { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--white); border: 2px solid var(--sand-line); border-radius: 20px; padding: .4rem .9rem .7rem; box-shadow: 0 5px 0 var(--card-shadow); font-size: .98rem; }
+.words caption { text-align: start; font-weight: 600; color: var(--apricot-ink); padding-bottom: .4rem; }
+.words th { text-align: start; font-size: .8rem; font-weight: 500; color: var(--ink-soft); }
+.words td { border-top: 1px solid var(--sand-line); padding: .3rem 0; }
+.words td[lang="he"] { font-size: 1.2rem; text-align: left; white-space: nowrap; padding-inline: .5rem; }
+.guide-link { text-align: center; padding: 0 16px; margin: 0; font-weight: 600; }
+@media (max-width: 680px) { .word-tables { grid-template-columns: 1fr; } }
